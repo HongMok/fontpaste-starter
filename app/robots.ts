@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://fontpaste.com/sitemap.xml',
+    sitemap: 'https://fontpaste.net/sitemap.xml',
   };
 }

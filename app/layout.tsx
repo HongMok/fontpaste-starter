@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "FontPaste - Fancy Text Generator & Aesthetic Font Converter",
   description: "Free online fancy text generator. Transform your text into beautiful Unicode fonts for Instagram, Discord, TikTok, and more.",
-  metadataBase: new URL('https://fontpaste.com'),
+  metadataBase: new URL('https://fontpaste.net'),
 };
 
 export default function RootLayout({
