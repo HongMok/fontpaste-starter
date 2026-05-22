@@ -47,7 +47,7 @@ export default function PrivacyPage() {
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Contact</h2>
             <p>
-              If you have questions about this privacy policy, please contact us at contact@fontpaste.com.
+              If you have questions about this privacy policy, please contact us at scutmox@gmail.com.
             </p>
           </div>
         </div>

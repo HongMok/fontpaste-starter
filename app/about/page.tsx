@@ -39,7 +39,7 @@ export default function AboutPage() {
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Contact Us</h2>
             <p>
-              Have questions, suggestions, or feedback? We would love to hear from you. Reach out to us at contact@fontpaste.com.
+              Have questions, suggestions, or feedback? We would love to hear from you. Reach out to us at scutmox@gmail.com.
             </p>
           </div>
         </div>
