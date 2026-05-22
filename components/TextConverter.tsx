@@ -18,6 +18,8 @@ function convertText(text: string, slug: string): string {
   return style ? style.convert(text) : text;
 }
 
+const PREVIEW_TEXT = 'Hello World';
+
 export default function TextConverter({ styles }: TextConverterProps) {
   const [inputText, setInputText] = useState('');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -31,6 +33,9 @@ export default function TextConverter({ styles }: TextConverterProps) {
       console.error('Failed to copy:', err);
     }
   };
+
+  const displayText = inputText || PREVIEW_TEXT;
+  const isPreview = !inputText;
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
@@ -50,14 +55,14 @@ export default function TextConverter({ styles }: TextConverterProps) {
 
       <div className="space-y-4">
         {styles.map((style, index) => {
-          const convertedText = inputText ? convertText(inputText, style.slug) : '';
+          const convertedText = convertText(displayText, style.slug);
           return (
             <div key={index} className="bg-white rounded-lg shadow-md p-6">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-lg font-semibold text-gray-800">{style.name}</h3>
                 <button
                   onClick={() => handleCopy(convertedText, index)}
-                  disabled={!inputText}
+                  disabled={isPreview}
                   className={`px-4 py-2 rounded-lg font-medium transition-colors ${
                     copiedIndex === index
                       ? 'bg-green-500 text-white'
@@ -68,8 +73,8 @@ export default function TextConverter({ styles }: TextConverterProps) {
                 </button>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 min-h-[60px] break-words">
-                <p className="text-xl text-gray-800">
-                  {convertedText || <span className="text-gray-400 italic">Your converted text will appear here...</span>}
+                <p className={`text-xl ${isPreview ? 'text-gray-400' : 'text-gray-800'}`}>
+                  {convertedText}
                 </p>
               </div>
             </div>
