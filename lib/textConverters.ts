@@ -320,28 +320,10 @@ export const textStyles: TextStyle[] = [
     description: 'Letters separated by spaces'
   },
   {
-    name: 'Double Underline',
-    slug: 'doubleUnderline',
-    convert: (text) => text.split('').map(c => c + '̳').join(''),
-    description: 'Text with double underline'
-  },
-  {
-    name: 'Slash Through',
-    slug: 'slashThrough',
-    convert: (text) => text.split('').map(c => c + '̸').join(''),
-    description: 'Diagonal slash through letters'
-  },
-  {
     name: 'Dotted',
     slug: 'dotAbove',
     convert: (text) => text.split('').map(c => c + '̇').join(''),
     description: 'Dot above each letter'
-  },
-  {
-    name: 'Wavy Strike',
-    slug: 'tildeStrike',
-    convert: (text) => text.split('').map(c => c + '̴').join(''),
-    description: 'Wavy line through letters'
   },
   {
     name: 'Star Border',
