@@ -5,21 +5,27 @@ export default function Header() {
   const allTools = getAllTools();
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-blue-600">{siteConfig.siteName}</span>
+    <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-30">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center shrink-0">
+            <span className="text-xl sm:text-2xl font-bold text-blue-600">{siteConfig.siteName}</span>
           </Link>
-          <nav className="hidden md:flex space-x-6">
-            <Link href="/" className="text-gray-600 hover:text-blue-600 transition-colors">
+          <nav
+            aria-label="Primary"
+            className="flex items-center gap-4 sm:gap-6 overflow-x-auto whitespace-nowrap -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none"
+          >
+            <Link
+              href="/"
+              className="text-sm sm:text-base text-gray-600 hover:text-blue-600 transition-colors py-2"
+            >
               Home
             </Link>
-            {allTools.slice(0, 5).map(tool => (
+            {allTools.slice(0, 5).map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/${tool.slug}`}
-                className="text-gray-600 hover:text-blue-600 transition-colors"
+                className="text-sm sm:text-base text-gray-600 hover:text-blue-600 transition-colors py-2"
               >
                 {tool.title.split(' ').slice(0, 1)[0]}
               </Link>
