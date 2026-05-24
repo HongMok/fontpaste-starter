@@ -230,18 +230,6 @@ export const textStyles: TextStyle[] = [
     description: 'Flipped upside down text'
   },
   {
-    name: 'Strikethrough',
-    slug: 'strikethrough',
-    convert: (text) => text.split('').map(c => c + '̶').join(''),
-    description: 'Text with strikethrough line'
-  },
-  {
-    name: 'Underline',
-    slug: 'underline',
-    convert: (text) => text.split('').map(c => c + '̲').join(''),
-    description: 'Text with underline'
-  },
-  {
     name: 'Serif Bold',
     slug: 'serifBold',
     convert: (text) => convertWithMap(text, unicodeMaps.serifBold),
