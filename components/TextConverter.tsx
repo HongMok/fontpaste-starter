@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { sendGAEvent } from '@next/third-parties/google';
 import { textStyles } from '@/lib/textConverters';
 
 interface TextStyle {
@@ -24,11 +25,12 @@ export default function TextConverter({ styles }: TextConverterProps) {
   const [inputText, setInputText] = useState('');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
-  const handleCopy = async (text: string, index: number) => {
+  const handleCopy = async (text: string, index: number, fontName: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedIndex(index);
       setTimeout(() => setCopiedIndex(null), 2000);
+      sendGAEvent('event', 'copy_font', { font_name: fontName, text_length: text.length });
     } catch (err) {
       console.error('Failed to copy:', err);
     }
@@ -65,7 +67,7 @@ export default function TextConverter({ styles }: TextConverterProps) {
               <div className="flex items-center justify-between gap-3 mb-3">
                 <h3 className="text-base sm:text-lg font-semibold text-gray-800 truncate">{style.name}</h3>
                 <button
-                  onClick={() => handleCopy(convertedText, index)}
+                  onClick={() => handleCopy(convertedText, index, style.name)}
                   disabled={isPreview}
                   aria-label={`Copy ${style.name} text`}
                   className={`shrink-0 px-5 py-3 min-h-[44px] min-w-[88px] rounded-lg font-medium transition-colors active:scale-95 ${
