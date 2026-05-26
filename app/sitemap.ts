@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getAllTools, siteConfig } from '@/lib/data/tools';
 
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl;
   const allTools = getAllTools();

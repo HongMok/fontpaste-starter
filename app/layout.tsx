@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -22,9 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FontPaste - Fancy Text Generator & Aesthetic Font Converter",
-  description: "Free online fancy text generator. Transform your text into beautiful Unicode fonts for Instagram, Discord, TikTok, and more.",
-  metadataBase: new URL('https://fontpaste.net'),
+  title: "Your Tool Name - Description",
+  description: "Your site description here.",
+  metadataBase: new URL('https://yourdomain.com'),
 };
 
 export default function RootLayout({
@@ -39,9 +37,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <Analytics />
       </body>
-      <GoogleAnalytics gaId="G-BM82Y2DWQL" />
     </html>
   );
 }
